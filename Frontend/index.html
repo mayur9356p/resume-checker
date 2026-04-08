@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Resume Privacy Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (!localStorage.getItem("user")) {
+            window.location = "login.html";
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🔐 AI Resume Privacy Checker</h1>
+
+        <button onclick="logout()">Logout</button>
+
+        <h3>Paste Resume</h3>
+        <textarea id="resumeText" placeholder="Paste your resume here..."></textarea>
+
+        <h3>OR Upload PDF</h3>
+        <input type="file" id="pdfUpload" accept="application/pdf">
+
+        <br><br>
+        <button onclick="scanResume()">Scan Resume</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

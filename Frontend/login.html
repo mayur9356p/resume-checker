@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🔐 Login</h2>
+
+        <input id="user" placeholder="Username"><br><br>
+        <input id="pass" type="password" placeholder="Password"><br><br>
+
+        <button onclick="login()">Login</button>
+
+        <p>New user? <a href="signup.html">Signup</a></p>
+    </div>
+
+    <script>
+        async function login() {
+            let res = await fetch("http://127.0.0.1:5000/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: user.value,
+                    password: pass.value
+                })
+            });
+
+            let data = await res.json();
+
+            if (data.message === "Login success") {
+                localStorage.setItem("user", user.value);
+                window.location = "index.html";
+            } else {
+                alert("Invalid credentials");
+            }
+        }
+    </script>
+
+</body>
+
+</html>

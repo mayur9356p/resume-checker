@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>📝 Signup</h2>
+
+        <input id="user" placeholder="Username"><br><br>
+        <input id="pass" type="password" placeholder="Password"><br><br>
+
+        <button onclick="signup()">Signup</button>
+
+        <p>Already have account? <a href="login.html">Login</a></p>
+    </div>
+
+    <script>
+        async function signup() {
+            await fetch("http://127.0.0.1:5000/signup", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: user.value,
+                    password: pass.value
+                })
+            });
+
+            alert("Signup successful!");
+            window.location = "login.html";
+        }
+    </script>
+
+</body>
+
+</html>

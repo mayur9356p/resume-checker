@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Privacy Checker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: #333;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            resize: none;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #4facfe;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #007bff;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: white;
+        }
+        
+        .email {
+            background: #e74c3c;
+        }
+        
+        .phone {
+            background: #3498db;
+        }
+        
+        .score {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .safe {
+            color: green;
+        }
+        
+        .warning {
+            color: orange;
+        }
+        
+        .danger {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🔐 AI Resume Privacy Checker</h1>
+
+        <textarea id="resumeText" placeholder="Paste your resume here..."></textarea>
+
+        <button onclick="scanResume()">Scan Resume</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        async function scanResume() {
+            const text = document.getElementById("resumeText").value;
+
+            const response = await fetch("https://your-backend.onrender.com/scan"); // CHANGE THIS
+            const data = await response.json();
+
+            let emailHTML = data.emails.map(e => `<span class="badge email">${e}</span>`).join(" ");
+            let phoneHTML = data.phones.map(p => `<span class="badge phone">${p}</span>`).join(" ");
+
+            let scoreClass = "safe";
+            if (data.score < 70) scoreClass = "warning";
+            if (data.score < 40) scoreClass = "danger";
+
+            document.getElementById("result").innerHTML = `
+        <h3>🔍 Scan Results</h3>
+        <p><b>Emails:</b><br>${emailHTML || "None"}</p>
+        <p><b>Phone Numbers:</b><br>${phoneHTML || "None"}</p>
+        <p class="score ${scoreClass}">Privacy Score: ${data.score}/100</p>
+    `;
+        }
+    </script>
+
+</body>
+
+</html>
